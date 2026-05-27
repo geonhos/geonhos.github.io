@@ -1,14 +1,14 @@
 ---
-title: "Claude Code 업데이트 핵심 정리 (v1.0 ~ v2.1.110)"
-date: 2026-04-16
+title: "Claude Code 업데이트 핵심 정리 (v1.0 ~ v2.1.152)"
+date: 2026-05-27
 draft: false
 tags: ["Claude Code", "Anthropic", "AI", "CLI", "Changelog"]
-summary: "Claude Code의 주요 업데이트를 버전별로 핵심만 추려 정리합니다. 모델 업그레이드, 신규 기능, 플랫폼 지원 등 메이저 변경사항을 한눈에 볼 수 있습니다. (v2.1.110 기준)"
+summary: "Claude Code의 주요 업데이트를 버전별로 핵심만 추려 정리합니다. 모델 업그레이드, 신규 기능, 플랫폼 지원 등 메이저 변경사항을 한눈에 볼 수 있습니다. (v2.1.152 기준)"
 ---
 
 > 원본: [anthropics/claude-code CHANGELOG.md](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 >
-> 마지막 업데이트: 2026-04-16 (v2.1.110 기준)
+> 마지막 업데이트: 2026-05-27 (v2.1.152 기준)
 
 ---
 
@@ -16,6 +16,8 @@ summary: "Claude Code의 주요 업데이트를 버전별로 핵심만 추려 �
 
 | 버전 | 모델 변경 |
 |------|----------|
+| [v2.1.142](https://github.com/anthropics/claude-code/releases/tag/v2.1.142) | Fast mode **Opus 4.7** 기본 적용 |
+| [v2.1.111](https://github.com/anthropics/claude-code/releases/tag/v2.1.111) | **Claude Opus 4.7** 출시, **xhigh** effort 레벨 추가, Max 구독자 Auto mode |
 | [v2.1.77](https://github.com/anthropics/claude-code/releases/tag/v2.1.77) | Opus 4.6 기본 최대 출력 64k 토큰, Opus 4.6·Sonnet 4.6 상한 128k 토큰으로 확대 |
 | [v2.1.75](https://github.com/anthropics/claude-code/releases/tag/v2.1.75) | Opus 4.6 **1M 컨텍스트 윈도우 기본 적용** (Max/Team/Enterprise) |
 | [v2.1.73](https://github.com/anthropics/claude-code/releases/tag/v2.1.73) | Bedrock/Vertex/Foundry 기본 Opus를 4.6으로 변경 (기존 4.1) |
@@ -34,6 +36,21 @@ summary: "Claude Code의 주요 업데이트를 버전별로 핵심만 추려 �
 
 | 버전 | 카테고리 | 핵심 기능 | 설명 |
 |------|---------|----------|------|
+| [v2.1.152](https://github.com/anthropics/claude-code/releases/tag/v2.1.152) | UX | **`/code-review --fix` & `MessageDisplay` hook** | `/code-review --fix`로 리뷰 결과 워킹 트리 자동 적용, `/simplify`가 `/code-review --fix` 호출, `MessageDisplay` hook으로 어시스턴트 메시지 변환/숨기기, `--fallback-model` 폴백 모델 전환, Auto mode 옵트인 동의 불필요, `disallowed-tools` frontmatter |
+| [v2.1.149](https://github.com/anthropics/claude-code/releases/tag/v2.1.149) | UX | **`/usage` 카테고리별 분류 & `/diff` 스크롤** | `/usage`에 스킬·서브에이전트·플러그인·MCP 서버별 사용량 분류, `/diff` 상세 보기 키보드 스크롤(j/k, PgUp/PgDn), GFM 태스크 리스트 체크박스 렌더링, `allowAllClaudeAiMcps` 관리 설정 |
+| [v2.1.147](https://github.com/anthropics/claude-code/releases/tag/v2.1.147) | UX | **`/code-review` 커맨드 & 백그라운드 세션 고정** | `/simplify` → `/code-review`로 리네이밍 (effort 레벨 지원), `--comment`로 GitHub PR 인라인 코멘트, 백그라운드 세션 idle 시에도 유지·업데이트 시 자동 재시작 |
+| [v2.1.144](https://github.com/anthropics/claude-code/releases/tag/v2.1.144) | UX | **백그라운드 세션 `/resume` & 사용량 크레딧** | `/resume`으로 백그라운드 세션 재연결(경과 시간 표시), `/model`이 현재 세션만 변경(`d`로 기본값), "extra usage" → "usage credits" 리네이밍 |
+| [v2.1.142](https://github.com/anthropics/claude-code/releases/tag/v2.1.142) | Platform | **`claude agents` CLI 플래그 확장** | `claude agents`에 `--model`, `--effort`, `--permission-mode`, `--mcp-config` 등 플래그 추가, Fast mode Opus 4.7 기본 적용, `/web-setup` GitHub App 교체 경고 |
+| [v2.1.139](https://github.com/anthropics/claude-code/releases/tag/v2.1.139) | UX | **에이전트 뷰 (Research Preview) & `/goal`** | `claude agents`로 전체 세션 목록 확인, `/goal`로 완료 조건 설정, `/scroll-speed` 마우스 휠 조절, 트랜스크립트 탐색(`?` 단축키, `{`/`}` 프롬프트 이동, `v` 토글) |
+| [v2.1.133](https://github.com/anthropics/claude-code/releases/tag/v2.1.133) | Extensibility | **`worktree.baseRef` & effort 환경변수** | `worktree.baseRef`로 브랜치 베이스 설정(`fresh`/`head`), hooks에 `effort.level` 및 `$CLAUDE_EFFORT` 전달, `parentSettingsBehavior` 관리 키 |
+| [v2.1.126](https://github.com/anthropics/claude-code/releases/tag/v2.1.126) | Platform | **`/model` 게이트웨이 탐색 & `claude project purge`** | `/model` 피커에 게이트웨이 `/v1/models` 목록, `claude project purge`로 프로젝트 데이터 삭제, PowerShell Windows 기본 셸 전환 |
+| [v2.1.121](https://github.com/anthropics/claude-code/releases/tag/v2.1.121) | Extensibility | **`alwaysLoad` MCP & PostToolUse 출력 교체** | MCP 서버 `alwaysLoad` 옵션, `claude plugin prune`, PostToolUse hooks로 도구 출력 교체 가능, Vertex X.509 인증서 지원, 업그레이드 후 시작 속도 향상 |
+| [v2.1.120](https://github.com/anthropics/claude-code/releases/tag/v2.1.120) | Platform | **Windows Git 불필요 & `claude ultrareview`** | Windows에서 Git for Windows 없이 사용 가능, `claude ultrareview [target]` 서브커맨드, `${CLAUDE_EFFORT}` 스킬 참조, Read 도구 malware 알림 제거 |
+| [v2.1.119](https://github.com/anthropics/claude-code/releases/tag/v2.1.119) | UX | **`/config` 영구 저장 & PowerShell 자동 승인** | `/config` 설정이 `~/.claude/settings.json`에 영구 저장, `prUrlTemplate` PR URL 템플릿, PowerShell 도구 자동 승인, `--from-pr` GitLab/Bitbucket URL 지원 |
+| [v2.1.118](https://github.com/anthropics/claude-code/releases/tag/v2.1.118) | UX | **vim visual mode & 커스텀 테마** | vim `v`/`V` 비주얼 모드, `/cost`+`/stats` → `/usage` 통합, `/theme` 커스텀 테마(`~/.claude/themes/`), hooks에서 MCP 도구 호출(`type: "mcp_tool"`), `DISABLE_UPDATES` 환경변수 |
+| [v2.1.116](https://github.com/anthropics/claude-code/releases/tag/v2.1.116) | Performance | **`/resume` 대폭 가속 & MCP 지연 로딩** | 대형 세션 `/resume` 대폭 가속, MCP 리소스 지연 로딩으로 시작 속도 향상, 풀스크린 스크롤링 개선, 인라인 thinking 진행 표시 |
+| [v2.1.113](https://github.com/anthropics/claude-code/releases/tag/v2.1.113) | Platform | **네이티브 바이너리 전환** | 번들 JavaScript → 플랫폼별 네이티브 바이너리 전환, `sandbox.network.deniedDomains` 설정, `/ultrareview` 속도 향상, 서브에이전트 10분 stall 실패 처리 |
+| [v2.1.111](https://github.com/anthropics/claude-code/releases/tag/v2.1.111) | Model | **Claude Opus 4.7 & Auto Mode** | Opus 4.7 출시 및 xhigh effort, Max 구독자 Auto mode (옵트인 불필요), `/ultrareview` 클라우드 코드 리뷰, `/effort` 인터랙티브 슬라이더, "Auto (match terminal)" 테마, `/less-permission-prompts` 스킬 |
 | [v2.1.110](https://github.com/anthropics/claude-code/releases/tag/v2.1.110) | UX | **`/tui` 전환 & Push Notification** | `/tui fullscreen`으로 동일 세션 내 flicker-free 렌더링 전환, 모바일 푸시 알림 도구 추가 (Remote Control + "Push when Claude decides" 설정 시), `Ctrl+O`를 verbose transcript 토글로 단순화하고 포커스 뷰는 `/focus`로 분리, `/plugin` 설치 탭 개선 |
 | [v2.1.108](https://github.com/anthropics/claude-code/releases/tag/v2.1.108) | UX | **`/recap` 세션 복귀 & 1시간 캐시** | `/recap`으로 세션 복귀 시 컨텍스트 요약, `ENABLE_PROMPT_CACHING_1H`로 1시간 프롬프트 캐시 TTL 옵트인 (API-key·Bedrock·Vertex·Foundry), 모델이 `/init`·`/review`·`/security-review` 등 빌트인 슬래시 커맨드를 Skill 도구로 호출 가능, `/undo`=`/rewind` 별칭, 언어 grammar on-demand 로딩으로 메모리 절감 |
 | [v2.1.105](https://github.com/anthropics/claude-code/releases/tag/v2.1.105) | Automation | **PreCompact 차단 & 플러그인 모니터** | PreCompact hook에서 compaction 차단 가능 (exit 2 또는 `{"decision":"block"}`), 플러그인 `monitors` 매니페스트 키로 세션 시작/스킬 호출 시 백그라운드 모니터 자동 구동, `EnterWorktree`에 `path` 파라미터로 기존 worktree 전환, `/proactive`=`/loop` 별칭, 정지된 API 스트림 5분 후 중단 후 non-streaming 재시도 |
@@ -100,6 +117,12 @@ summary: "Claude Code의 주요 업데이트를 버전별로 핵심만 추려 �
 
 | 버전 | 변경 내용 |
 |------|----------|
+| v2.1.152 | vim NORMAL 모드에서 `/` → 역방향 히스토리 검색 |
+| v2.1.139 | 트랜스크립트 `?` 단축키 목록, `{`/`}` 프롬프트 이동, `v` 토글 |
+| v2.1.132 | `Ctrl+Y`: 지운 입력 복원 |
+| v2.1.118 | vim `v`/`V` 비주얼 모드, `/cost`+`/stats` → `/usage` 통합 |
+| v2.1.113 | 풀스크린 `Shift+↑/↓` 선택 확장, `Ctrl+A/E` 줄 시작/끝 이동, Windows `Ctrl+Backspace` 단어 삭제 |
+| v2.1.111 | `/effort` 인터랙티브 슬라이더(화살표 키), `Ctrl+U` 입력 버퍼 초기화, `Ctrl+Y` 복원, `Ctrl+L` 풀스크린 재렌더링 |
 | v2.1.110 | `Ctrl+O`를 normal/verbose transcript 토글 전용으로 변경, 포커스 뷰는 `/focus` 커맨드로 분리 |
 | v2.1.108 | `/undo`가 `/rewind` 별칭으로 추가, `/resume` 피커가 현재 디렉토리 세션 기본 노출·`Ctrl+A`로 전체 프로젝트 |
 | v2.1.105 | `/proactive`가 `/loop` 별칭으로 추가, `Ctrl+J` 줄바꿈 미동작 수정, alt+enter ESC-prefix 인코딩 터미널 줄바꿈 수정 |
@@ -129,6 +152,18 @@ summary: "Claude Code의 주요 업데이트를 버전별로 핵심만 추려 �
 
 | 버전 | 플랫폼 | 내용 |
 |------|--------|------|
+| v2.1.152 | Perf | thinking 요약 3초 이상 유지·마크다운 렌더·10줄 제한, 풀스크린 "Thinking for Ns" 실시간 카운트, 장시간 세션 터미널 스타일링 저하 수정 |
+| v2.1.149 | Security | `find` macOS 시스템 파일/vnode 테이블 고갈 수정, PowerShell 권한 우회·변수 추적 권한 분석 갭 수정 |
+| v2.1.143 | Platform | PowerShell Windows 3P 사용자 기본 활성화, `-ExecutionPolicy Bypass` 기본 적용 |
+| v2.1.139 | Platform | **에이전트 뷰** (`claude agents`) Research Preview, MCP stdio 서버 `CLAUDE_PROJECT_DIR` 수신, Remote MCP 재시도 전체 사용자 활성화 |
+| v2.1.132 | Platform | `CLAUDE_CODE_SESSION_ID` Bash 환경변수, `CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN` 네이티브 스크롤백, JetBrains IDE 2025.2 스크롤 수정 |
+| v2.1.126 | Platform | PowerShell Windows 기본 셸 전환, `/model` 게이트웨이 `/v1/models` 탐색, 호스트 관리 배포 시 analytics 자동 비활성화 중지 |
+| v2.1.121 | Platform | Windows Git for Windows 불필요, Vertex X.509 인증서 지원, MCP 일시적 오류 자동 재시도, 이미지 무제한 메모리 증가 수정 |
+| v2.1.118 | UX | 커스텀 테마 `~/.claude/themes/`, WSL Windows managed settings 상속, `/color` claude.ai 동기화 |
+| v2.1.117 | Perf | 네이티브 빌드 내장 도구 (macOS/Linux), Windows 실행파일 캐싱, MCP 동시 연결 가속 |
+| v2.1.116 | Perf | `/resume` 대형 세션 대폭 가속, MCP 리소스 지연 로딩, 풀스크린 스크롤링 개선 |
+| v2.1.113 | Platform | **플랫폼별 네이티브 바이너리** 전환 (번들 JS 교체), `/ultrareview` 속도 향상, `/loop` Esc 취소 |
+| v2.1.111 | Platform | Auto mode 옵트인 불필요, 읽기 전용 bash 명령 권한 프롬프트 생략, 세션 시작 에러 메시지 억제 |
 | v2.1.110 | Perf | MCP SSE/HTTP 응답 중 연결 드롭 시 무한 대기 수정, non-streaming 폴백 재시도 multi-minute 행 수정, 텍스트 선택 중 도구 실행 시 fullscreen CPU 과부하 수정, 동기화 출력 미지원 터미널(Terminal.app 등) 시작 렌더링 수정 |
 | v2.1.108 | Perf | 파일 읽기·편집·구문 강조 메모리 풋프린트 축소 (language grammar on-demand 로딩), `ENABLE_PROMPT_CACHING_1H`로 1시간 캐시 TTL 옵트인, `DISABLE_TELEMETRY` 구독자 5분 fallback 수정 |
 | v2.1.105 | Perf | 정지된 API 스트림 5분 무응답 후 중단·non-streaming 재시도, 긴 단일 라인 파일 쓰기 UI truncate, 네트워크 에러 즉시 재시도 메시지 표시 |
@@ -174,6 +209,27 @@ summary: "Claude Code의 주요 업데이트를 버전별로 핵심만 추려 �
 
 | 버전 | 변경 내용 |
 |------|----------|
+| v2.1.152 | `disallowed-tools` frontmatter, `MessageDisplay` hook, `--fallback-model`, `SessionStart` hook `reloadSkills`/`sessionTitle`, `pluginSuggestionMarketplaces` 관리 설정, `/reload-skills` 커맨드 |
+| v2.1.149 | `allowAllClaudeAiMcps` 관리 설정, `claude agents --json`, `agent_id`/`parent_agent_id` OTEL 스팬 |
+| v2.1.147 | `/code-review --comment` GitHub PR 인라인 코멘트, 백그라운드 세션 고정(idle 유지·업데이트 재시작) |
+| v2.1.145 | 상태바 JSON에 GitHub repo/PR 정보, Stop hook `background_tasks`/`session_crons` 입력, 슬래시 커맨드 마우스 호버/클릭 |
+| v2.1.143 | `worktree.bgIsolation: "none"` 직접 편집, 플러그인 의존성 강제 적용, 백그라운드 세션 모델/effort 유지 |
+| v2.1.142 | `claude agents` 플래그(`--model`, `--effort`, `--permission-mode` 등), `/web-setup` GitHub App 교체 경고 |
+| v2.1.141 | `terminalSequence` hook 출력 필드, `ANTHROPIC_WORKSPACE_ID`, `/feedback` 다중 세션, Rewind "Summarize up to here" |
+| v2.1.139 | `/goal` 완료 조건, hook `args: string[]` (exec 형식), `CLAUDE_PROJECT_DIR` MCP stdio, `/scroll-speed`, `/context all` 스킬별 토큰 추정 |
+| v2.1.136 | `settings.autoMode.hard_deny` 무조건 차단, `CLAUDE_CODE_ENABLE_FEEDBACK_SURVEY_FOR_OTEL` |
+| v2.1.133 | `worktree.baseRef` (`fresh`/`head`), `parentSettingsBehavior` 관리 키, hooks `effort.level`/`$CLAUDE_EFFORT`, `sandbox.bwrapPath`/`sandbox.socatPath` |
+| v2.1.132 | `CLAUDE_CODE_SESSION_ID`, `CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN` |
+| v2.1.129 | `--plugin-url <url>`, `CLAUDE_CODE_FORCE_SYNC_OUTPUT`, `CLAUDE_CODE_PACKAGE_MANAGER_AUTO_UPDATE`, `skillOverrides` 설정 |
+| v2.1.126 | `claude project purge [path]`, `--dangerously-skip-permissions` 보호 경로 우회, `claude auth login` OAuth 코드 붙여넣기 |
+| v2.1.122 | `ANTHROPIC_BEDROCK_SERVICE_TIER` 환경변수, `/resume` PR URL 검색 |
+| v2.1.121 | `alwaysLoad` MCP 옵션, `claude plugin prune`, PostToolUse hooks 출력 교체, SDK `mcp_authenticate` `redirectUri`, Vertex X.509 |
+| v2.1.120 | `claude ultrareview [target]`, `${CLAUDE_EFFORT}` 스킬 참조, `AI_AGENT` gh 어트리뷰션 |
+| v2.1.119 | `/config` 설정 `~/.claude/settings.json` 영구 저장, `prUrlTemplate`, `CLAUDE_CODE_HIDE_CWD`, PostToolUse `duration_ms`, `--from-pr` GitLab/Bitbucket |
+| v2.1.118 | hooks `type: "mcp_tool"` MCP 도구 호출, `DISABLE_UPDATES`, auto mode `"$defaults"` 머지, `claude plugin tag`, WSL managed settings 상속 |
+| v2.1.117 | `CLAUDE_CODE_FORK_SUBAGENT=1` 포크 서브에이전트, 에이전트 frontmatter `mcpServers`, `/model` 재시작 후 유지, Advisor Tool |
+| v2.1.113 | `sandbox.network.deniedDomains` 설정, 네이티브 바이너리 optional dependency, 서브에이전트 10분 stall 실패, `/extra-usage` Remote Control 지원 |
+| v2.1.111 | `xhigh` effort 레벨, `/ultrareview` 클라우드 코드 리뷰, `/less-permission-prompts` 스킬, `OTEL_LOG_RAW_API_BODIES`, headless `stream-json` `plugin_errors` |
 | v2.1.110 | `/tui` 커맨드 및 `tui` 설정, 모바일 push notification 도구, `autoScrollEnabled` 설정, `Ctrl+G` 외부 에디터에 Claude 마지막 응답을 주석 컨텍스트로 포함 옵션, SDK/headless 세션 `TRACEPARENT`/`TRACESTATE` 환경변수 읽기, `--resume`/`--continue`로 미만료 스케줄 태스크 부활, Bash 도구 문서화된 최대 timeout 강제 |
 | v2.1.108 | `ENABLE_PROMPT_CACHING_1H` (1시간 프롬프트 캐시 TTL), `FORCE_PROMPT_CACHING_5M`, `/recap` (세션 복귀 컨텍스트), `CLAUDE_CODE_ENABLE_AWAY_SUMMARY`로 텔레메트리 비활성화 시 강제, 모델이 Skill 도구로 `/init`·`/review`·`/security-review` 호출 가능, `/undo`=`/rewind` 별칭, `/model` 중간 전환 경고 (캐시 무효화 이유), prompt caching 비활성 시 시작 경고 |
 | v2.1.105 | `EnterWorktree` `path` 파라미터, PreCompact hook `{"decision":"block"}` compaction 차단, 플러그인 `monitors` 매니페스트 키 (세션 시작/스킬 호출 자동 구동), `/proactive`=`/loop` 별칭, MCP 대용량 truncation 포맷별 레시피 (`jq` JSON, Read chunk 크기 계산), 스킬 description 250→1536자 확장, stale agent worktree squash-merge 정리 |
@@ -214,6 +270,15 @@ summary: "Claude Code의 주요 업데이트를 버전별로 핵심만 추려 �
 
 | 버전 | 내용 |
 |------|------|
+| v2.1.149 | PowerShell 빌트인 cd 함수 권한 우회 수정, 샌드박스 write allowlist git worktree 수정, PowerShell prefix/wildcard allow 규칙 수정, 변수 추적 권한 분석 갭 수정 |
+| v2.1.147 | 엔터프라이즈 로그인 제한 미적용 수정 |
+| v2.1.145 | 변수 할당을 통한 권한 프롬프트 우회 수정, MCP 프롬프트 슬래시 커맨드 유효성 검증 오류 수정 |
+| v2.1.136 | plan mode 파일 쓰기 미차단 수정, redacted thinking 블록 API 400 오류 수정 |
+| v2.1.126 | `allowManagedDomainsOnly` 설정 무시 수정, Windows 클립보드 EDR 노출 수정 |
+| v2.1.119 | `blockedMarketplaces` 강제 적용, `${ENV_VAR}` 미치환 수정 |
+| v2.1.116 | 샌드박스 auto-allow 경로 안전성 확장, Indic 스크립트 렌더링 수정 |
+| v2.1.113 | 위험한 삭제 대상 감지, Bash deny exec 래퍼 우회 수정, `find -exec` 자동 승인 차단, `Cmd+Backspace`/`Ctrl+U` 삭제 동작 수정 |
+| v2.1.111 | 읽기 전용 bash 명령 권한 프롬프트 생략 (보안과 UX 균형), 429 rate-limit 오류 수정 |
 | v2.1.110 | "Open in editor" 액션에서 신뢰되지 않은 파일명 기반 커맨드 인젝션 방지 강화, `PermissionRequest` hooks의 `updatedInput`이 `permissions.deny`에 재검증되지 않던 버그 수정, `setMode:'bypassPermissions'` 업데이트가 `disableBypassPermissionsMode` 정책 준수 |
 | v2.1.101 | POSIX `which` 폴백 LSP 바이너리 탐지 커맨드 인젝션 취약점 수정, `permissions.deny` 규칙이 PreToolUse hook `permissionDecision: "ask"` 우회하는 버그 수정, 서브에이전트 worktree 격리 시 Read/Edit 접근 거부 수정 |
 | v2.1.98 | 백슬래시 이스케이프 플래그 Bash 권한 우회 수정, 복합 Bash 명령 강제 프롬프트 우회 수정, `/dev/tcp`·`/dev/udp` 리다이렉트 프롬프트 미표시 수정, env-var 접두사 읽기 전용 명령 권한 수정, `grep -f`/`rg -f` 외부 패턴 파일 프롬프트 미표시 수정, Linux PID namespace 서브프로세스 샌드박싱 |
