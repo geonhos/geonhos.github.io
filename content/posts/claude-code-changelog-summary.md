@@ -1,14 +1,24 @@
 ---
-title: "Claude Code 업데이트 핵심 정리 (v1.0 ~ v2.1.152)"
-date: 2026-05-27
+title: "Claude Code 업데이트 핵심 정리 (v1.0 ~ v2.1.352)"
+date: 2026-12-18
 draft: false
 tags: ["Claude Code", "Anthropic", "AI", "CLI", "Changelog"]
-summary: "Claude Code의 주요 업데이트를 버전별로 핵심만 추려 정리합니다. 모델 업그레이드, 신규 기능, 플랫폼 지원 등 메이저 변경사항을 한눈에 볼 수 있습니다. (v2.1.152 기준)"
+summary: "Claude Code의 주요 업데이트를 버전별로 핵심만 추려 정리합니다. 모델 업그레이드, 신규 기능, 플랫폼 지원 등 메이저 변경사항을 v2.1.352 기준으로 한눈에 볼 수 있습니다."
 ---
 
 > 원본: [anthropics/claude-code CHANGELOG.md](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 >
-> 마지막 업데이트: 2026-05-27 (v2.1.152 기준)
+> 마지막 업데이트: 2026-12-18, v2.1.352 기준
+
+---
+
+## v2.1.153~v2.1.352 한눈에 보기
+
+- **모델 세대 교체**: Opus 4.8 다음으로 Fable 5, Sonnet 5, Opus 5가 나왔고, 이어서 Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2까지 나왔습니다. 5세대 모델은 모두 1M 컨텍스트를 지원합니다.
+- **에이전트 운영**: 동적 워크플로, `/fork` 백그라운드 세션, 세션 간 `SendMessage`, 자체 호스팅 러너가 더해졌습니다.
+- **auto 모드 기본화**: v2.1.284부터는 권한 모드를 정하지 않으면 auto 모드로 시작합니다. 이어서 `/auto-mode-setup`이 생기고 클라우드 프로바이더 지원도 넓어졌습니다.
+- **확장성**: Claude Mods, Code Mode, MCP 서버 스킬과 이벤트 구독, 모델 전환 hook이 생겼습니다.
+- **코드 리뷰**: `/code-review`에 `--max-findings`, `--stack`이 붙었고, `/eval-builder`로 과거 PR을 대상으로 리뷰 품질을 검증할 수 있습니다.
 
 ---
 
@@ -16,12 +26,27 @@ summary: "Claude Code의 주요 업데이트를 버전별로 핵심만 추려 �
 
 | 버전 | 모델 변경 |
 |------|----------|
+| [v2.1.332](https://github.com/anthropics/claude-code/releases/tag/v2.1.332) | Microsoft Foundry 기본 모델을 **Sonnet 5.5**로 변경, Foundry에서 Sonnet 4·Opus 4·Opus 4.1 퇴출 처리 |
+| [v2.1.321](https://github.com/anthropics/claude-code/releases/tag/v2.1.321) | **Claude Fable 5.2** 출시, 기본 Fable 모델 · 1M 컨텍스트, Mtok당 $8/$40 |
+| [v2.1.316](https://github.com/anthropics/claude-code/releases/tag/v2.1.316) | Opus 4.8 fast mode 지원 중단 예고, 2026-11-30 제거 · Opus 5.5로 이전 권장 |
+| [v2.1.293](https://github.com/anthropics/claude-code/releases/tag/v2.1.293) | **Claude Haiku 5.5** 출시, Anthropic API 기본 Haiku 모델 · 1M 컨텍스트, Mtok당 $0.10/$0.50 |
+| [v2.1.287](https://github.com/anthropics/claude-code/releases/tag/v2.1.287) | Bedrock·Vertex·Foundry·Claude apps gateway에서 Opus 4.7 이상과 Fable에 1M 컨텍스트 기본 적용 |
+| [v2.1.284](https://github.com/anthropics/claude-code/releases/tag/v2.1.284) | **Claude Sonnet 5.5** 출시, Anthropic API 기본 Sonnet 모델 · 1M 컨텍스트, Mtok당 $2/$10 |
+| [v2.1.280](https://github.com/anthropics/claude-code/releases/tag/v2.1.280) | **Claude Opus 5.5** 출시, 기본 Opus 모델 · 1M 컨텍스트, Mtok당 $4/$20 · Pro·Team Standard 기본 모델을 Sonnet에서 Opus로 변경 |
+| [v2.1.257](https://github.com/anthropics/claude-code/releases/tag/v2.1.257) | **Claude Fable 5.1** 출시, 기본 Fable 모델 · 1M 컨텍스트, Mtok당 $10/$50 |
+| [v2.1.251](https://github.com/anthropics/claude-code/releases/tag/v2.1.251) | 좌석 기반 Enterprise 기본 모델을 Opus 5로 변경, `/effort`가 모델별로 기본 effort 저장 |
+| [v2.1.219](https://github.com/anthropics/claude-code/releases/tag/v2.1.219) | **Claude Opus 5** 출시, 기본 Opus 모델 · 1M 컨텍스트 · fast mode 대상에서 Opus 4.7 제외 |
+| [v2.1.207](https://github.com/anthropics/claude-code/releases/tag/v2.1.207) | Bedrock·Vertex·Claude Platform on AWS 기본 모델을 Opus 4.8로 변경 |
+| [v2.1.198](https://github.com/anthropics/claude-code/releases/tag/v2.1.198) | 내장 Explore 에이전트가 haiku 대신 메인 세션 모델을 상속, opus가 상한 |
+| [v2.1.197](https://github.com/anthropics/claude-code/releases/tag/v2.1.197) | **Claude Sonnet 5** 출시, Claude Code 기본 모델 · 네이티브 1M 컨텍스트, 8월 31일까지 Mtok당 $2/$10 프로모션 |
+| [v2.1.170](https://github.com/anthropics/claude-code/releases/tag/v2.1.170) | **Claude Fable 5** 출시 |
+| [v2.1.154](https://github.com/anthropics/claude-code/releases/tag/v2.1.154) | **Claude Opus 4.8** 출시, 기본 effort high · fast mode가 표준 요금 2배로 2.5배 속도 |
 | [v2.1.142](https://github.com/anthropics/claude-code/releases/tag/v2.1.142) | Fast mode **Opus 4.7** 기본 적용 |
 | [v2.1.111](https://github.com/anthropics/claude-code/releases/tag/v2.1.111) | **Claude Opus 4.7** 출시, **xhigh** effort 레벨 추가, Max 구독자 Auto mode |
+| [v2.1.94](https://github.com/anthropics/claude-code/releases/tag/v2.1.94) | 기본 effort를 **high로 상향** (API-key·Bedrock/Vertex/Foundry·Team·Enterprise) |
 | [v2.1.77](https://github.com/anthropics/claude-code/releases/tag/v2.1.77) | Opus 4.6 기본 최대 출력 64k 토큰, Opus 4.6·Sonnet 4.6 상한 128k 토큰으로 확대 |
 | [v2.1.75](https://github.com/anthropics/claude-code/releases/tag/v2.1.75) | Opus 4.6 **1M 컨텍스트 윈도우 기본 적용** (Max/Team/Enterprise) |
 | [v2.1.73](https://github.com/anthropics/claude-code/releases/tag/v2.1.73) | Bedrock/Vertex/Foundry 기본 Opus를 4.6으로 변경 (기존 4.1) |
-| [v2.1.94](https://github.com/anthropics/claude-code/releases/tag/v2.1.94) | 기본 effort를 **high로 상향** (API-key·Bedrock/Vertex/Foundry·Team·Enterprise) |
 | [v2.1.68](https://github.com/anthropics/claude-code/releases/tag/v2.1.68) | Opus 4.6 기본 effort를 medium으로 변경 (Max/Team), Opus 4·4.1 퇴출 |
 | [v2.1.45](https://github.com/anthropics/claude-code/releases/tag/v2.1.45) | Claude Sonnet 4.6 지원 |
 | [v2.1.36](https://github.com/anthropics/claude-code/releases/tag/v2.1.36) | Opus 4.6 Fast mode 지원 |
@@ -36,6 +61,46 @@ summary: "Claude Code의 주요 업데이트를 버전별로 핵심만 추려 �
 
 | 버전 | 카테고리 | 핵심 기능 | 설명 |
 |------|---------|----------|------|
+| [v2.1.352](https://github.com/anthropics/claude-code/releases/tag/v2.1.352) | Extensibility | **`--stack` 리뷰 & MCP 파라미터 규칙** | `/code-review`의 `--stack`으로 쌓인 브랜치를 한 번에 리뷰, MCP 도구 파라미터 단위 deny/ask 규칙 |
+| [v2.1.349](https://github.com/anthropics/claude-code/releases/tag/v2.1.349) | Integration | **MCP 서버 이벤트 구독** | Pro·Max·Ultra에서 옵트인 베타로 MCP 서버 이벤트 구독, Claude API 문서를 검색하는 내장 플러그인 Claude Platform 추가 |
+| [v2.1.347](https://github.com/anthropics/claude-code/releases/tag/v2.1.347) | Automation | **`/eval-builder` & auto mode 허용 프롬프트** | 유료 플랜 베타인 `/eval-builder`로 과거 PR에 `/code-review` 검증, auto mode가 막은 동작을 멈춘 뒤 허용 여부를 묻는 프롬프트 |
+| [v2.1.345](https://github.com/anthropics/claude-code/releases/tag/v2.1.345) | Agent | **워크플로 재개** | `/workflows`에서 `p`로 실패·중단한 워크플로 재개, 끝난 에이전트는 다시 실행하지 않음 |
+| [v2.1.335](https://github.com/anthropics/claude-code/releases/tag/v2.1.335) | Extensibility | **`Interrupt` hook & `--web` 커넥터** | 턴 중단 시 발생하는 `Interrupt` hook, `claude mcp add --web`으로 원격 MCP 서버를 claude.ai 커넥터로 추가 |
+| [v2.1.332](https://github.com/anthropics/claude-code/releases/tag/v2.1.332) | Skills | **MCP 서버 스킬 & `PreSkillShellCommand`** | 베타로 MCP 서버 스킬을 `server:skill` 형태로 `/` 메뉴에 표시, 스킬 인라인 셸 명령을 로드 시점에 거부하는 `PreSkillShellCommand` hook |
+| [v2.1.330](https://github.com/anthropics/claude-code/releases/tag/v2.1.330) | Integration | **Enterprise Admin Console 로그인 & easel mod** | `claude auth login` 후 조직 설정과 클라우드 프로바이더·게이트웨이 자동 적용, 차트를 그리는 내장 mod easel 추가 |
+| [v2.1.329](https://github.com/anthropics/claude-code/releases/tag/v2.1.329) | UX | **`/tasks` 확장** | 예약 작업, `/loop` 웨이크업, 목표, 포크를 `/tasks`에 표시, `/mcp`에 원격 HTTP MCP 서버 거부 메시지 표시 |
+| [v2.1.328](https://github.com/anthropics/claude-code/releases/tag/v2.1.328) | Platform | **클라우드 프로바이더 auto 모드 확대** | Opus 4.6·Sonnet 4.6 auto 모드를 Bedrock, Google Cloud Agent Platform, Foundry, Claude apps gateway로 확대, `mcp_tool` hook에 `onFailure` 차단 옵션 |
+| [v2.1.323](https://github.com/anthropics/claude-code/releases/tag/v2.1.323) | Extensibility | **Code Mode & 플러그인 `engines`** | Claude가 JavaScript로 도구를 호출하는 실험적 Code Mode, `plugin.json`의 `engines["claude-code"]`로 지원 버전 밖 플러그인 설치 차단 |
+| [v2.1.319](https://github.com/anthropics/claude-code/releases/tag/v2.1.319) | Automation | **MCP 태스크 백그라운드 & `denyInsteadOfPrompting`** | MCP 서버 태스크 호출을 즉시 백그라운드로 전환, `permissions.denyInsteadOfPrompting`으로 권한 프롬프트 대신 거부하고 턴 계속 진행 |
+| [v2.1.316](https://github.com/anthropics/claude-code/releases/tag/v2.1.316) | Mgmt | **게이트웨이 그룹 예산 & 서브에이전트 effort** | Claude apps gateway 그룹 공유 월 예산 `pooled_budget`, `CLAUDE_CODE_SUBAGENT_EFFORT`로 서브에이전트 기본 effort 지정 |
+| [v2.1.310](https://github.com/anthropics/claude-code/releases/tag/v2.1.310) | Platform | **Monitor 도구 확대** | Bedrock·Vertex·Foundry와 텔레메트리 비활성 환경에서 Monitor 도구와 플러그인 모니터 사용, 긴 foreground sleep 차단 |
+| [v2.1.304](https://github.com/anthropics/claude-code/releases/tag/v2.1.304) | Automation | **`/auto-mode-setup`** | 프로젝트와 최근 세션을 읽어 auto mode에 환경을 학습시키는 안내형 설정 |
+| [v2.1.299](https://github.com/anthropics/claude-code/releases/tag/v2.1.299) | Performance | **유휴 compaction** | 200K 토큰 이상 대화가 약 54분 유휴 상태면 프롬프트 캐시 만료 전에 compaction, `idleCompaction` 설정으로 끄기 |
+| [v2.1.296](https://github.com/anthropics/claude-code/releases/tag/v2.1.296) | Agent | **서브에이전트 `autoCompactWindow`** | 서브에이전트별 auto-compact 시점 지정, `CLAUDE_CODE_WORKFLOW_SUBAGENT_MODEL`로 워크플로 에이전트 모델 통일 |
+| [v2.1.295](https://github.com/anthropics/claude-code/releases/tag/v2.1.295) | Extensibility | **hook `onFailure` & OSC 7501** | command·HTTP hook 실패 시 동작을 차단하는 `onFailure`, 터미널에 작업 상태를 알리는 OSC 7501 Program Status Protocol |
+| [v2.1.292](https://github.com/anthropics/claude-code/releases/tag/v2.1.292) | Agent | **Agent 도구 `effort`** | Agent 도구 `effort` 파라미터로 서브에이전트 effort 지정, `claude plugin install --marketplace` 추가 |
+| [v2.1.288](https://github.com/anthropics/claude-code/releases/tag/v2.1.288) | UX | **에이전트 뷰 검색 & `--max-findings`** | 에이전트 뷰에서 `Ctrl+F`로 세션 이름 검색, `/code-review --max-findings`로 보고 건수 조정 |
+| [v2.1.287](https://github.com/anthropics/claude-code/releases/tag/v2.1.287) | Extensibility | **Claude Mods** | 플러그인이 더 깊은 동작까지 바꾸는 Claude Mods 도입, 놓친 점을 짚어 주는 내장 mod You should know 추가 |
+| [v2.1.285](https://github.com/anthropics/claude-code/releases/tag/v2.1.285) | Security | **`allowedProviders` 관리 설정** | 머신이 쓸 수 있는 API 프로바이더 제한, `claude --desktop`으로 현재 디렉터리를 데스크톱 앱에서 열기 |
+| [v2.1.284](https://github.com/anthropics/claude-code/releases/tag/v2.1.284) | UX | **auto 모드 기본 & Ultracode 토글** | 권한 모드를 정하지 않은 터미널·VS Code 세션은 모든 플랜·프로바이더에서 auto 모드로 시작, `/effort`의 Ultracode를 별도 토글로 분리 |
+| [v2.1.280](https://github.com/anthropics/claude-code/releases/tag/v2.1.280) | Model | **Claude Opus 5.5** | Opus 5.5 출시와 함께 기본 Opus 모델로 전환, Pro·Team Standard 기본 모델도 Opus로 변경 |
+| [v2.1.277](https://github.com/anthropics/claude-code/releases/tag/v2.1.277) | Integration | **AGENTS.md 지원** | CLAUDE.md가 없는 프로젝트에서 AGENTS.md를 대신 읽음, `/config`의 Project instructions에서 변경 |
+| [v2.1.275](https://github.com/anthropics/claude-code/releases/tag/v2.1.275) | UX | **send-now 키 & claude.ai 스킬 동기화** | `ctrl+enter`로 현재 턴을 끊고 대기 메시지 즉시 전송, claude.ai 계정의 스킬과 플러그인을 터미널에 동기화 |
+| [v2.1.260](https://github.com/anthropics/claude-code/releases/tag/v2.1.260) | UX | **풀스크린 diff 패널** | 대화 옆에 커밋 전 변경 사항을 실시간으로 보여 주는 패널, `/diff`로 토글 |
+| [v2.1.251](https://github.com/anthropics/claude-code/releases/tag/v2.1.251) | Extensibility | **`PreModelSwitch` & `PostModelSwitch` hook** | 모델 전환을 차단·확인·주석 처리하는 hook, `/cost`에 세션별 프롬프트 캐시 적중 현황 표시 |
+| [v2.1.248](https://github.com/anthropics/claude-code/releases/tag/v2.1.248) | Security | **`--restricted` 모드** | `--restricted` 또는 `CLAUDE_CODE_RESTRICTED=1`로 명령·코드 실행 도구와 `WebFetch`를 빼고 작업 디렉터리 안의 파일 도구만 유지 |
+| [v2.1.224](https://github.com/anthropics/claude-code/releases/tag/v2.1.224) | Agent | **세션 간 `SendMessage` & 자체 호스팅 러너** | 세션끼리 `SendMessage`로 메시지 교환, `ListAgents`로 탐색, `claude self-hosted-runner`로 내 머신을 세션 실행 환경으로 사용 |
+| [v2.1.219](https://github.com/anthropics/claude-code/releases/tag/v2.1.219) | Model | **Claude Opus 5** | Opus 5 출시와 함께 기본 Opus 모델로 전환, 1M 컨텍스트, `/claude-api` 스킬 기본 모델도 Opus 5로 변경 |
+| [v2.1.212](https://github.com/anthropics/claude-code/releases/tag/v2.1.212) | Agent | **`/fork` 백그라운드 세션** | `/fork`가 대화를 새 백그라운드 세션으로 복사해 `claude agents`에 별도 행으로 표시 |
+| [v2.1.208](https://github.com/anthropics/claude-code/releases/tag/v2.1.208) | UX | **스크린 리더 모드** | `claude --ax-screen-reader`로 일반 텍스트 렌더링, 메모리 사용량과 세션 트랜스크립트 크기 감소 |
+| [v2.1.198](https://github.com/anthropics/claude-code/releases/tag/v2.1.198) | Agent | **에이전트 알림 & `/dataviz` 스킬** | `claude agents` 세션이 입력을 기다리거나 끝나면 `Notification` hook 발생, 차트·대시보드 디자인용 `/dataviz` 스킬 |
+| [v2.1.197](https://github.com/anthropics/claude-code/releases/tag/v2.1.197) | Model | **Claude Sonnet 5** | Sonnet 5 출시와 함께 Claude Code 기본 모델로 전환, 네이티브 1M 컨텍스트 |
+| [v2.1.196](https://github.com/anthropics/claude-code/releases/tag/v2.1.196) | Agent | **백그라운드 세션 안정성** | 프로세스 중지·재시작·업데이트에도 장시간 명령과 워크플로 유지, 데몬 재시작으로 끝난 워커는 에이전트 뷰를 열 때 자동 재개 |
+| [v2.1.186](https://github.com/anthropics/claude-code/releases/tag/v2.1.186) | Integration | **`claude mcp login`/`logout`** | `/mcp` 메뉴 없이 CLI에서 MCP 서버 인증, SSH에서는 `--no-browser` 사용 |
+| [v2.1.170](https://github.com/anthropics/claude-code/releases/tag/v2.1.170) | Model | **Claude Fable 5** | Mythos급 모델을 일반 사용이 가능하도록 안전하게 다듬은 Fable 5 출시 |
+| [v2.1.169](https://github.com/anthropics/claude-code/releases/tag/v2.1.169) | Mgmt | **`--safe-mode` & `/cd`** | `--safe-mode`로 CLAUDE.md·플러그인·스킬·hook·MCP 서버를 모두 끄고 시작, `/cd`로 프롬프트 캐시를 유지한 채 작업 디렉터리 이동 |
+| [v2.1.166](https://github.com/anthropics/claude-code/releases/tag/v2.1.166) | Stability | **`fallbackModel` 설정** | 기본 모델이 과부하거나 쓸 수 없으면 최대 3개 대체 모델을 차례로 시도, `--fallback-model`을 대화형 세션에도 적용 |
+| [v2.1.154](https://github.com/anthropics/claude-code/releases/tag/v2.1.154) | Automation | **Opus 4.8 & 동적 워크플로** | Opus 4.8 출시, 수십~수백 개 에이전트를 백그라운드에서 조율하는 워크플로, `/workflows`로 실행 목록 확인 |
 | [v2.1.152](https://github.com/anthropics/claude-code/releases/tag/v2.1.152) | UX | **`/code-review --fix` & `MessageDisplay` hook** | `/code-review --fix`로 리뷰 결과 워킹 트리 자동 적용, `/simplify`가 `/code-review --fix` 호출, `MessageDisplay` hook으로 어시스턴트 메시지 변환/숨기기, `--fallback-model` 폴백 모델 전환, Auto mode 옵트인 동의 불필요, `disallowed-tools` frontmatter |
 | [v2.1.149](https://github.com/anthropics/claude-code/releases/tag/v2.1.149) | UX | **`/usage` 카테고리별 분류 & `/diff` 스크롤** | `/usage`에 스킬·서브에이전트·플러그인·MCP 서버별 사용량 분류, `/diff` 상세 보기 키보드 스크롤(j/k, PgUp/PgDn), GFM 태스크 리스트 체크박스 렌더링, `allowAllClaudeAiMcps` 관리 설정 |
 | [v2.1.147](https://github.com/anthropics/claude-code/releases/tag/v2.1.147) | UX | **`/code-review` 커맨드 & 백그라운드 세션 고정** | `/simplify` → `/code-review`로 리네이밍 (effort 레벨 지원), `--comment`로 GitHub PR 인라인 코멘트, 백그라운드 세션 idle 시에도 유지·업데이트 시 자동 재시작 |
@@ -117,6 +182,24 @@ summary: "Claude Code의 주요 업데이트를 버전별로 핵심만 추려 �
 
 | 버전 | 변경 내용 |
 |------|----------|
+| v2.1.349 | 샌드박스 네트워크 프롬프트에서 `Ctrl+X` 다음 `O`로 이번 세션 허용, `Y`로 항상 허용 |
+| v2.1.348 | 풀스크린 빈 프롬프트에서 `Shift+Left`로 텍스트 선택, `Ctrl+]`로 링크 열기 |
+| v2.1.347 | auto mode가 막은 동작을 `ctrl+x y`로 항상 허용, `ctrl+x o`로 한 번 허용 |
+| v2.1.326 | `Ctrl+O`로 숨겨진 시작 알림 표시, 서브에이전트 뷰에 `esc to stop` 힌트 |
+| v2.1.323 | 패널 포커스·닫기 키와 `/diff to close` 힌트를 `?` 단축키 안내에 추가 |
+| v2.1.312 | 풀스크린에서 대기 메시지의 "to send now" 힌트를 클릭해 즉시 전송 |
+| v2.1.309 | 즉시 전송 키 `ctrl+enter` 큐잉 동작 수정, `ctrl+o` 트랜스크립트에 다른 에이전트·세션의 대기 메시지 표시 |
+| v2.1.305 | `/artifacts` 삭제 확인을 1 또는 Enter는 유지, 2는 삭제, Esc는 취소로 변경, `y`/`n`은 더 이상 동작하지 않음 |
+| v2.1.301 | vim 모드 `%` 모션으로 짝 괄호 이동, d/c/y와 조합 가능 |
+| v2.1.288 | 에이전트 뷰 `Ctrl+F` 세션 검색, `Alt+↑/↓` 그룹 이동, `Ctrl+C`로 지운 프롬프트를 `↑`로 복구 |
+| v2.1.284 | `effortSlider:decreaseEffort`, `increaseEffort`, `toggleUltracode` 키바인딩 액션 추가 |
+| v2.1.275 | send-now 키 `ctrl+enter` 또는 `ctrl+x ctrl+s` 추가 |
+| v2.1.260 | 풀스크린에서 `ctrl+l`·`cmd+k`로 터미널 `clear`처럼 트랜스크립트 뷰 초기화 |
+| v2.1.257 | `/btw` 기록 탐색을 `Shift+←`/`Shift+→` 또는 `[`/`]`로 변경 |
+| v2.1.248 | 에이전트 뷰 입력에서 `shift+enter`는 줄바꿈, `ctrl+enter`는 전송 후 접속 |
+| v2.1.187 | `/btw`에서 ←/→로 이전 답변 탐색, 풀스크린 선택 메뉴 마우스 클릭 지원 |
+| v2.1.163 | `/btw`에서 `c`로 마크다운 원문 클립보드 복사 |
+| v2.1.153 | `/model` 선택이 새 세션 기본값으로 저장, `s`로 현재 세션만 전환, 키바인딩 `modelPicker:setAsDefault` → `modelPicker:thisSessionOnly` |
 | v2.1.152 | vim NORMAL 모드에서 `/` → 역방향 히스토리 검색 |
 | v2.1.139 | 트랜스크립트 `?` 단축키 목록, `{`/`}` 프롬프트 이동, `v` 토글 |
 | v2.1.132 | `Ctrl+Y`: 지운 입력 복원 |
@@ -152,6 +235,34 @@ summary: "Claude Code의 주요 업데이트를 버전별로 핵심만 추려 �
 
 | 버전 | 플랫폼 | 내용 |
 |------|--------|------|
+| v2.1.352 | Platform | Google Cloud의 Claude 모델에서 `/fast` fast mode 지원, 거부되면 표준 속도로 전환 |
+| v2.1.347 | Security | macOS·Linux·WSL에서 홈 폴더, 디스크 전체, 최상위 시스템 폴더 대상 `rm` 거부 |
+| v2.1.345 | Platform | `/login`에 Vertex AI Workforce Identity, Foundry Microsoft Entra ID 로그인 추가 |
+| v2.1.335 | Linux | Linux 데스크톱에서 `/desktop`, `claude --desktop` 지원 |
+| v2.1.334 | Windows | Arm 기반 Windows에서 `/desktop`, `claude --desktop` 지원 |
+| v2.1.330 | VS Code | `/fork`, `/workflows`와 `claudeCode.escapeStopsClaude`·`claudeCode.pinPrompt`·`claudeCode.contextUsageThreshold` 설정 추가 |
+| v2.1.330 | Windows | 내장 ripgrep 검색마다 콘솔 호스트를 띄우지 않게 해 Grep·Glob 속도 개선 |
+| v2.1.322 | Platform | Vertex global·us·eu 리전에서 fast mode 지원 |
+| v2.1.314 | VS Code | VS Code와 Claude Desktop Code 탭에 유휴 compaction 추가 |
+| v2.1.310 | Platform | Bedrock·Vertex·Foundry에서 Monitor 도구 사용, Linux `/sandbox`가 Ubuntu AppArmor 제한과 해제 방법 안내 |
+| v2.1.309 | macOS | Xcode·Command Line Tools가 없는 Mac에서 시작마다 설치 대화상자가 뜨던 문제 수정 |
+| v2.1.305 | Linux | `sandbox.allowNestedUserNamespaces`로 샌드박스 명령의 user namespace 생성 허용 |
+| v2.1.300 | Platform | Claude Platform on AWS에서 `/advisor` 지원 |
+| v2.1.290 | VS Code | 메시지 타임스탬프 기본 표시, 대기 메시지 스크린 리더 안내 |
+| v2.1.287 | Platform | Bedrock·Vertex·Foundry·게이트웨이에서 Opus 4.7 이상과 Fable에 1M 컨텍스트 기본 적용, `CLAUDE_CODE_DISABLE_1M_CONTEXT=1`이면 200K 유지 |
+| v2.1.286 | VS Code | 응답 북마크와 질문 카드 옵션 미리보기 추가 |
+| v2.1.283 | Platform | Claude apps gateway에 Bedrock Mantle용 `mantle` 업스트림 추가 |
+| v2.1.280 | VS Code | `/status`, `/sandbox`, `/chrome`, `/export`, `/plan` 대화상자 추가 |
+| v2.1.257 | VS Code | 입력 푸터에 모델 선택 pill, Effort 행과 More models 페이지 추가 |
+| v2.1.248 | Platform | Bedrock·Vertex·Foundry와 텔레메트리 비활성 환경에서 세션 간 메시징 지원 |
+| v2.1.239 | Windows | 세션 간 메시징 `SendMessage` Windows 지원 |
+| v2.1.224 | Platform | `claude self-hosted-runner`로 자체 머신·컨테이너에서 웹·모바일·데스크톱 세션 실행 |
+| v2.1.207 | Platform | Bedrock·Vertex AI·Foundry에서 `CLAUDE_CODE_ENABLE_AUTO_MODE` 없이 auto mode 사용 |
+| v2.1.198 | Platform | 게이트웨이 업스트림에 Claude Platform on AWS `anthropicAws` 추가, 모델 없음 응답이면 페일오버 체인 진행 |
+| v2.1.196 | Windows | 백그라운드 셸을 종료하지 않고 넘겨 장시간 명령 유지 |
+| v2.1.172 | Platform | Bedrock이 `AWS_REGION`이 없으면 `~/.aws` 설정에서 리전을 읽고 `/status`에 출처 표시 |
+| v2.1.162 | Windows | 백슬래시·대소문자 변형 경로로 쓴 권한 규칙이 매칭되지 않던 문제 수정 |
+| v2.1.157 | Terminal | WSL 이미지·스크린샷 붙여넣기 수정, Windows 탐색기 이미지 드래그 지원 |
 | v2.1.152 | Perf | thinking 요약 3초 이상 유지·마크다운 렌더·10줄 제한, 풀스크린 "Thinking for Ns" 실시간 카운트, 장시간 세션 터미널 스타일링 저하 수정 |
 | v2.1.149 | Security | `find` macOS 시스템 파일/vnode 테이블 고갈 수정, PowerShell 권한 우회·변수 추적 권한 분석 갭 수정 |
 | v2.1.143 | Platform | PowerShell Windows 3P 사용자 기본 활성화, `-ExecutionPolicy Bypass` 기본 적용 |
@@ -209,6 +320,35 @@ summary: "Claude Code의 주요 업데이트를 버전별로 핵심만 추려 �
 
 | 버전 | 변경 내용 |
 |------|----------|
+| v2.1.349 | 클라우드·`-p`·Agent SDK 세션에서 백그라운드 명령이 2시간 한도에 닿아도 대기 지속 또는 재개 가능 |
+| v2.1.347 | **Breaking**: Agent SDK 앱과 GitHub Actions에서 `$`나 대괄호 같은 셸 구문이 든 읽기 전용 Bash 명령에 앱 권한 또는 `Bash` allow 규칙 필요 |
+| v2.1.337 | auto mode가 동작을 검사하지 못하면 `claude -p`와 SDK 실행이 `is_error: true`·종료 코드 1로 끝남, `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1`로 해제 |
+| v2.1.333 | 호스트가 사라지면 SDK 세션이 백그라운드 명령·모니터·wakeup 종료, `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0`으로 해제 |
+| v2.1.328 | `CLAUDE_CODE_DISABLE_DEFERRED_TOOL_RESUME`로 `claude -p`의 `--resume`·`--continue` 시 보류된 도구 호출 실행 중단 |
+| v2.1.327 | `claude mcp add-json <name> -`로 stdin에서 서버 JSON 읽기 |
+| v2.1.323 | `claude -p`·SDK 세션에서 hook이 오래 걸리면 30초마다 진행 heartbeat 전송 |
+| v2.1.318 | `claude auth status`에 `loginExpiresAt`, `claude -p` JSON 결과에 `credential_expires_at` 추가 |
+| v2.1.317 | Agent SDK hook 콜백에 `onFailure: "block"` 추가 |
+| v2.1.307 | `/claude-api`가 API 버전 `2026-10-21` 이전 지원, SDK `setModel()` 전환 확인 대기 5초 → 15초 |
+| v2.1.304 | SDK·headless에서 큰 compaction 세션 resume 후 첫 요청 속도 개선 |
+| v2.1.302 | `claude -p`·Agent SDK·데스크톱 앱·VS Code에서 fork 서브에이전트 기본 활성화, `CLAUDE_CODE_FORK_SUBAGENT=0`으로 끄기 |
+| v2.1.296 | Read 도구 `allow_large` 옵션, 서브에이전트 frontmatter `autoCompactWindow` 추가 |
+| v2.1.292 | Agent 도구 `effort` 파라미터, `claude -p`·SDK 시작 시 HTTP·SSE MCP 서버 `resources/list` 대기 제거 |
+| v2.1.290 | mod `turn.step` 결과에 `serverToolUses`, 플러그인 hook `tool.check` 이벤트에 `agentId` 추가 |
+| v2.1.288 | 구조화 출력을 끄는 `CLAUDE_CODE_DISABLE_STRUCTURED_OUTPUTS` 추가 |
+| v2.1.287 | OpenTelemetry `user_prompt` 이벤트에 `prompt_text` 추가 |
+| v2.1.285 | `claude plugin configure <plugin>` 추가, `--values-stdin`으로 값 저장 |
+| v2.1.283 | `CLAUDE_CODE_GATEWAY_HINT_HEADERS=1`로 `x-claude-code-prompt-id` 게이트웨이 힌트 헤더 활성화 |
+| v2.1.260 | 헤드리스 세션에 `/reload-plugins` 추가, `/advisor` 텍스트 형식 지원 |
+| v2.1.259 | 무인 헤드리스 호스트용 `--permission-prompts none`, 프롬프트가 필요한 동작은 자동 거부 |
+| v2.1.219 | 헤드리스 stream-json init 이벤트에 `mcp_server_errors` 추가 |
+| v2.1.212 | 헤드리스·SDK 세션이 `set_model` 컨트롤 요청을 턴 도중에 적용 |
+| v2.1.211 | `--forward-subagent-text`와 `CLAUDE_CODE_FORWARD_SUBAGENT_TEXT`로 서브에이전트 텍스트를 stream-json 출력에 포함 |
+| v2.1.198 | `Notification` hook에 `agent_needs_input`·`agent_completed` 추가 |
+| v2.1.193 | `claude_code.assistant_response` OpenTelemetry 로그 이벤트 추가, `OTEL_LOG_ASSISTANT_RESPONSES=1`이 아니면 응답 텍스트 마스킹 |
+| v2.1.183 | 요청 모델이 지원 중단되거나 자동 업데이트되면 `-p` 모드에서 stderr 경고 |
+| v2.1.181 | `/config key=value`로 프롬프트에서 설정 변경, `-p`와 Remote Control에서도 동작 |
+| v2.1.153 | `--strict-mcp-config`가 `--agents`·SDK `agents`의 인라인 `mcpServers`를 지우지 않음 |
 | v2.1.152 | `disallowed-tools` frontmatter, `MessageDisplay` hook, `--fallback-model`, `SessionStart` hook `reloadSkills`/`sessionTitle`, `pluginSuggestionMarketplaces` 관리 설정, `/reload-skills` 커맨드 |
 | v2.1.149 | `allowAllClaudeAiMcps` 관리 설정, `claude agents --json`, `agent_id`/`parent_agent_id` OTEL 스팬 |
 | v2.1.147 | `/code-review --comment` GitHub PR 인라인 코멘트, 백그라운드 세션 고정(idle 유지·업데이트 재시작) |
@@ -270,6 +410,29 @@ summary: "Claude Code의 주요 업데이트를 버전별로 핵심만 추려 �
 
 | 버전 | 내용 |
 |------|------|
+| v2.1.352 | MCP 도구 파라미터 단위 deny/ask 규칙 지원 |
+| v2.1.347 | macOS·Linux·WSL에서 홈 폴더와 시스템 폴더 대상 `rm` 거부 검사 추가 |
+| v2.1.346 | macOS·Linux 샌드박스에서 Claude Code 프로그램 자체를 읽기 전용으로 유지 |
+| v2.1.345 | `sandbox.allowManagedExcludedCommandsOnly`로 샌드박스 제외 명령을 관리자만 지정 |
+| v2.1.325 | zstd 압축 응답 디코딩 보안 문제 수정 |
+| v2.1.321 | MCP OAuth 요청이 리다이렉트 때 refresh token 등 비밀 값을 다른 호스트로 보내던 문제 수정, 읽기 전용 Bash 명령이 권한 프롬프트 없이 샌드박스 밖에서 실행되던 문제 수정 |
+| v2.1.314 | `permissions.blockWritesOutsideWorkingDirectories`로 모든 권한 모드에서 작업 디렉터리 밖 쓰기 차단 |
+| v2.1.310 | 파일 읽기 권한 프롬프트에 심볼릭 링크 대상 경로 표시 |
+| v2.1.309 | Windows PowerShell에서 인자가 붙은 `Set-Location`·`cd`가 자동 승인되던 문제 수정 |
+| v2.1.299 | MCP 허용 규칙을 이름이 정확히 같은 서버에만 적용, claude.ai 커넥터 프록시의 HTTP 리다이렉트 추적 중단 |
+| v2.1.292 | PreToolUse hook 승인과 auto mode가 UNC 네트워크 경로 파일 읽기 권한 프롬프트를 우회하던 문제 수정 |
+| v2.1.290 | `rg`, `git grep`처럼 와일드카드로 확장되는 읽기 전용 명령이 자동 승인되던 문제 수정 |
+| v2.1.289 | 샌드박스 auto-allow에서 환경 변수 접두 뒤 명령이 Bash deny/ask 규칙을 피하던 문제 수정 |
+| v2.1.288 | bypassPermissions 모드에서 `bash -c`·`sh -c` 안의 위험한 `rm`이 프롬프트 없이 실행되던 문제 수정 |
+| v2.1.285 | 프로젝트 설정이 관리자 필수 샌드박스를 넓히거나 끄지 못하게 변경 |
+| v2.1.260 | zsh `REPORTTIME`·`REPORTMEMORY`·`DIRSTACKSIZE` 할당에 숨긴 명령 치환이 자동 승인되던 문제 수정 |
+| v2.1.257 | Bash `Read()`·`Edit()` deny 규칙이 `< file` 리다이렉트와 `tac`, `egrep`에 적용되지 않던 문제 수정 |
+| v2.1.234 | 원격 파일 읽기·세션 복원·CLAUDE.md include에서 Windows NT 네임스페이스 `\??\` 경로 거부 |
+| v2.1.232 | PowerShell 변수 쓰기 파라미터로 `$PSDefaultParameterValues`를 덮어쓰는 권한 우회 수정 |
+| v2.1.196 | `claude mcp list`·`get`이 커밋된 `.claude/settings.json`으로 자체 승인된 `.mcp.json` 서버를 실행하지 않음 |
+| v2.1.187 | `sandbox.credentials`로 샌드박스 명령의 자격 증명 파일·비밀 환경 변수 읽기 차단 |
+| v2.1.161 | `claude mcp` list·get·add가 비밀 값을 출력하지 않도록 `${VAR}` 확장 중단, 자격 증명 헤더·URL 비밀 값 마스킹 |
+| v2.1.160 | 셸 시작 파일 `.zshenv`·`.zlogin`·`.bash_login`과 `~/.config/git/` 쓰기 전 확인 프롬프트 |
 | v2.1.149 | PowerShell 빌트인 cd 함수 권한 우회 수정, 샌드박스 write allowlist git worktree 수정, PowerShell prefix/wildcard allow 규칙 수정, 변수 추적 권한 분석 갭 수정 |
 | v2.1.147 | 엔터프라이즈 로그인 제한 미적용 수정 |
 | v2.1.145 | 변수 할당을 통한 권한 프롬프트 우회 수정, MCP 프롬프트 슬래시 커맨드 유효성 검증 오류 수정 |
