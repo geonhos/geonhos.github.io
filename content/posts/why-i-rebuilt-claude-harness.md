@@ -44,7 +44,7 @@ Anthropic의 **Thariq Shihipar** 역시 2026년 7월 블로그에서 이 흐름�
 > *"과거 모델의 최악의 실수를 막으려고 넣은 강한 제약들이, 이제는 서로 충돌하면서 모델의 판단을 방해합니다. 명시적 금지 대신 주변 컨텍스트와 모델의 판단력을 믿어야 합니다."*
 > — [Thariq Shihipar, Anthropic (2026-07)](https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models/)
 
-실제로 제 저장소에서도 똑같은 일이 벌어졌습니다. 규칙을 꼼꼼하게 늘려 놓았더니, 컨텍스트 압박을 받은 메인 세션이 아예 `git diff && git commit && git push`를 한 줄로 묶어 실행해 **리뷰 단계를 슬쩍 건너뛰는 현상**을 직접 목격했습니다. [커밋 `72382dd`](https://github.com/geonhos/my-claude-harness/commit/72382dd) 직전에 돌린 테스트에서였습니다.
+실제로 제 저장소에서도 똑같은 일이 벌어졌습니다. 규칙을 꼼꼼하게 늘려 놓았더니, 컨텍스트 압박을 받은 메인 세션이 아예 diff 확인과 커밋, push를 `&&`로 한 줄에 묶어 실행해 **리뷰 단계를 슬쩍 건너뛰는 현상**을 직접 목격했습니다. [커밋 72382dd](https://github.com/geonhos/my-claude-harness/commit/72382dd) 직전에 돌린 테스트에서였습니다.
 
 ### 1-3. 숫자로 증명된 하네스 세금, 'Harness Tax'
 
